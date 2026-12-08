@@ -1,0 +1,87 @@
+{
+  "out_dir": "./out",
+  "width": 1400,
+  "scale": 2,
+  "start": "2026-11-20",
+  "deadline": "2026-11-28",
+  "started_at": "2026-11-28 20:00",
+  "extension_granted": false,
+  "n_experiments": 2,
+  "items": [
+    {
+      "id": "demo-term-wsl",
+      "kind": "term",
+      "style": "wsl",
+      "exp": 0,
+      "lines": [
+        "<user>@<host>:~$ sudo apt install vsftpd -y",
+        "[sudo] password for <user>:",
+        "Reading package lists... Done",
+        "Setting up vsftpd (3.0.5) ...",
+        "<user>@<host>:~$ systemctl status vsftpd",
+        "● vsftpd.service - vsftpd FTP server",
+        "     Loaded: loaded (/lib/systemd/system/vsftpd.service; enabled)",
+        "   Main PID: 4821 (vsftpd)"
+      ]
+    },
+    {
+      "id": "demo-term-ps",
+      "kind": "term",
+      "style": "ps",
+      "exp": 0,
+      "lines": [
+        "PS C:\\Users\\demo> Get-ChildItem ~/work",
+        "    Directory: ~/work",
+        "",
+        "Mode                 LastWriteTime         Length Name",
+        "----                 -------------         ------ ----",
+        "d-----         11/18/2026   9:14 PM        <DIR> linux exp",
+        "PS C:\\Users\\demo> python --version",
+        "Python 3.12.10",
+        "PS C:\\Users\\demo>"
+      ]
+    },
+    {
+      "id": "demo-vim",
+      "kind": "vim",
+      "style": "wsl",
+      "exp": 1,
+      "path": "/etc/vsftpd/vsftpd.conf",
+      "lines": [
+        "anonymous_enable=YES",
+        "anon_upload_enable=YES",
+        "chroot_local_user=YES",
+        "listen=NO",
+        "listen_ipv6=YES"
+      ]
+    },
+    {
+      "id": "demo-vim-java",
+      "kind": "vim",
+      "style": "wsl",
+      "exp": 1,
+      "path": "/home/demo/HelloWorld.java",
+      "lines": [
+        "import java.util.Scanner;",
+        "",
+        "public class HelloWorld {",
+        "    private static final int MAX = 99;",
+        "",
+        "    public static void main(String[] args) {",
+        "        Scanner sc = new Scanner(System.in);",
+        "        System.out.println(\"x = \" + sc.nextDouble());",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "id": "demo-win",
+      "kind": "win",
+      "exp": 1,
+      "title": "192.0.2.10 - FileZilla Client",
+      "body_height": 430,
+      "extra_css": ".bottom{height:120px}",
+      "body_html": "<div class=\"menu\"><span>文件</span><span>编辑</span><span>传输</span><span>帮助</span></div><div class=\"panes\" style=\"height:260px\"><div class=\"pane\"><div class=\"phead\"><span>本地站点</span></div><div class=\"plist\"><div class=\"prow\"><span class=\"nm\">下载</span></div><div class=\"prow\"><span class=\"nm\">文档</span></div></div></div><div class=\"pane\"><div class=\"phead\"><span>远程站点: ftp://192.0.2.10/</span></div><div class=\"plist\"><div class=\"prow\"><span class=\"nm\">report.txt</span><span class=\"sz\">1.0 KB</span></div></div></div><div class=\"status\"><span>已连接到 192.0.2.10</span><span>状态: 已登录，传输完成</span></div>"
+    }
+  ]
+}
