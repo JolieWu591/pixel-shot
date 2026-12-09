@@ -212,6 +212,9 @@ python scripts/contact_sheet.py ./out -o sheet.png
 | **`white-space:pre` 连 div 之间的换行也渲染** | 行距直接翻倍，一屏只显示一半行 | 逐行 div 的场景（vim 行号列表）改 `white-space:normal`，且元素之间**不要插 `\n`** |
 | **emoji 图标缺字** | 任务栏图标变成方块 | 用 CSS 画几何图形（`border-radius:50%` 的圆点、2px 边框的正方形、三横线） |
 | **提示符路径没上色** | `<用户名>@<主机名>:~$` 里 `~` 是灰的，不像真终端 | 正则要拆成 `user@host` / `:` / `path` / `$` 四段分别上色，别用 `(:\S*?)` 一把抓 |
+| **Word COM 写新文件必挂死** | `SaveAs`/`SaveAs2`/**`ExportAsFixedFormat` 导 PDF**/`PrintOut` 全部 CPU 空转、无弹窗、无报错、300 s 不返回（`Save()` 正常） | **docx→pdf 走 LibreOffice headless**（须带独立 profile）；`.docx` 用 python-docx；`.doc` 走「复制成新文件名 → 就地 `Save()`」 |
+| **开工前没查已知坑** | 同一个坑第二次重踩，还白烧一小时重新实测 | Word/Office 自动化、docx→pdf 这类任务**先 grep 记忆 + 读 skill 已知边界表**，别从零试 |
+| **在原始文件上试写** | 源 docx 被 Word 重存并嵌了字体，206 KB → 4.8 MB、正文多一个字符 | 验证性操作一律先 `Copy-Item` 到临时副本 |
 | **`chrome` 与用户正在跑的实例抢 profile** | 截图打不开 / 串号 | 必须带 `--user-data-dir=<临时目录>` |
 | **中文变豆腐块** | 终端里的中文发虚或缺字 | 字体栈写 `Consolas, "Microsoft YaHei", monospace` |
 | **文件名带 `\`** | `file://` 路径拼不出来 | 用 `path.replace(os.sep, "/")` 换正斜杠，再拼 `file:///` |

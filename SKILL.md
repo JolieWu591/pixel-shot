@@ -339,11 +339,18 @@ cap = copy.deepcopy(model_caption_para._p)
 
 - **孤立媒体部件**：用 python-docx 删掉图片 run 后，旧图片仍留在包内（不可见、无害，
   占几百 KB）。要彻底清掉得重写 zip，风险大于收益，一般不动。
-- **Word COM 的 `SaveAs`/`SaveAs2` 在 Windows + Word 上会无限挂死**（`Save()` 正常，已多次复现）。
+- **Word COM 凡「写新文件」在 Windows + Word 上会无限挂死**（`Save()` 正常，已多次复现）。
+  受影响的是 `SaveAs`/`SaveAs2`（txt/rtf/docx/旧版 .doc 全中）、**`ExportAsFixedFormat`（导 PDF）**、
+  `PrintOut`（打印）—— 症状：CPU 空转、无弹窗、无异常抛出、300 s 不返回。
+  判据是「写不写新文件」，不是格式（给非法路径会立刻报错，给合法路径才挂）。
   产出 `.docx` 请直接用 python-docx；`.doc` 走「复制成新文件名 → 就地 `Save()`」，
   或用 LibreOffice headless 转档（需带独立 profile）。
-- LibreOffice 转 PDF 抽检可用，但需带独立 profile：
+- **docx → pdf 一律走 LibreOffice headless**（本机唯一可用路径），需带独立 profile：
   `soffice --headless -env:UserInstallation=file:///<临时目录> --convert-to pdf --outdir <目录> <文件>`
+  （2026-12-09 实测：三个文件共 25 s；用 Word COM `ExportAsFixedFormat` 则是 300 s 挂死。）
+- **动手前先查已知坑**：Word/Office 自动化、docx→pdf 这类任务的坑**早写在记忆和已知边界表里** ——
+  先 grep 再动手，别从零重测（2026-12-09 白烧一小时重踩同一个坑）。
+- **验证性操作先 `Copy-Item` 到副本**：别在原始文件上试写（同一天曾把源 docx 重存并嵌了字体）。
 
 ## 复现
 
